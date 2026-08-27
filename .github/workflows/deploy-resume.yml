@@ -23,7 +23,11 @@ jobs:
       - uses: cachix/install-nix-action@v27
 
       - name: Build resume
-        run: nix build && mkdir -p public && cp result/resume.pdf public/resume.pdf
+        run: |
+          nix build
+          mkdir -p public/infrastructure
+          cp result/resume.pdf public/resume.pdf
+          cp result/resume-infrastructure.pdf public/infrastructure/resume.pdf
 
       - name: Create index page
         run: |
@@ -49,6 +53,7 @@ jobs:
           </body>
           </html>
           EOF
+          cp public/index.html public/infrastructure/index.html
 
       - uses: actions/upload-pages-artifact@v3
         with:
