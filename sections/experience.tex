@@ -11,7 +11,7 @@
         % hosting ~103 models with only ~22 publishing, most under 4 msgs/s. Message
         % rate is the wrong axis for this system -- fan-out and per-model isolation are
         % the real story. A fleet-wide model or subscriber count would be stronger here.
-        \resumeItem{Core developer on an internal \textbf{C++} pub/sub middleware streaming real-time market data to Bloomberg Terminal clients across IB, MSG, and GP; each broker hosts 100+ independently entitled and rate-limited publishing models.}
+        \resumeItem{Core developer on an internal \textbf{C++} pub/sub middleware streaming real-time market data to Bloomberg Terminal clients across IB, MSG, and GP; each broker hosts 100+ team-owned, independently entitled and rate-limited publishing models.}
           \begin{itemize}[leftmargin=0.3in]
             \item\small{Added two-way metadata exchange so subscribers retune parameters in place, replacing a two-round-trip unsubscribe/resubscribe and a fragile convention of smuggling parameters through unrelated subscription fields.}
             \item\small{Collapsed the settings pipeline to a single JSON field, removing the lockstep database/service/client schema update every new setting required --- and a deploy-order race that dropped requests or crashed clients on decode.}

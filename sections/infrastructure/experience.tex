@@ -7,7 +7,7 @@
     \resumeSubSubheading
       {Software Engineer}{Sept 2020 -- Jan 2024}
       \resumeItemListStart
-        \resumeItem{Core developer on an internal \textbf{C++} pub/sub middleware streaming real-time market data to Bloomberg Terminal clients across IB, MSG, and GP; each broker hosts 100+ independently entitled and rate-limited publishing models.}
+        \resumeItem{Core developer on an internal \textbf{C++} pub/sub middleware streaming real-time market data to Bloomberg Terminal clients across IB, MSG, and GP; each broker hosts 100+ team-owned, independently entitled and rate-limited publishing models.}
           \begin{itemize}[leftmargin=0.3in]
             \item\small{Collapsed the settings pipeline to a single JSON field, decoupling new settings from lockstep database/service/client schema updates and removing a deploy-order race that dropped requests or crashed clients on decode.}
             \item\small{Added two-way metadata exchange so subscribers retune parameters in place, replacing a two-round-trip unsubscribe/resubscribe and a fragile convention of smuggling parameters through unrelated subscription fields.}
