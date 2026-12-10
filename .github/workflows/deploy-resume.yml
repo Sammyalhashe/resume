@@ -23,41 +23,30 @@ jobs:
       - uses: cachix/install-nix-action@v27
 
       - name: Build resume
+        run: nix build
+
+      - name: Assemble site
+        env:
+          SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
         run: |
-          nix build
+          password=$(nix shell --inputs-from . nixpkgs#sops -c \
+            sops -d --extract '["resume_password"]' secrets.yaml)
+          echo "::add-mask::$password"
+          # Must match deriveSlug in site/index.html.
+          slug=$(printf %s "$password" | python3 -c 'import hashlib, sys; print(hashlib.pbkdf2_hmac("sha256", sys.stdin.buffer.read(), b"resume.salh.xyz", 600000, 16).hex())')
+          echo "::add-mask::$slug"
+
           mkdir -p public
-          cp result/resume.pdf public/resume.pdf
+          cp site/index.html result/resume.pdf public/
+          hidden="public/r/$slug"
+          mkdir -p "$hidden"
           for pdf in result/resume-*.pdf; do
             variant=$(basename "$pdf" .pdf); variant=${variant#resume-}
-            mkdir -p "public/$variant"
-            cp "$pdf" "public/$variant/resume.pdf"
-          done
-
-      - name: Create index page
-        run: |
-          cat > public/index.html << 'EOF'
-          <!DOCTYPE html>
-          <html lang="en">
-          <head>
-            <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>Sammy Al Hashemi - Resume</title>
-            <style>
-              body { font-family: -apple-system, sans-serif; max-width: 800px; margin: 80px auto; text-align: center; }
-              h1 { font-size: 1.5em; }
-              a { color: #0366d6; text-decoration: none; font-size: 1.2em; }
-              a:hover { text-decoration: underline; }
-              embed { width: 100%; height: 80vh; margin-top: 40px; border: 1px solid #ddd; }
-            </style>
-          </head>
-          <body>
-            <h1>Sammy Al Hashemi</h1>
-            <p><a href="resume.pdf" download>Download Resume (PDF)</a></p>
-            <embed src="resume.pdf" type="application/pdf">
-          </body>
-          </html>
-          EOF
-          for dir in public/*/; do cp public/index.html "$dir"; done
+            mkdir -p "$hidden/$variant"
+            cp "$pdf" "$hidden/$variant/resume.pdf"
+            cp site/index.html "$hidden/$variant/"
+            echo "$variant"
+          done | jq -Rn '[inputs]' > "$hidden/menu.json"
 
       - uses: actions/upload-pages-artifact@v3
         with:
