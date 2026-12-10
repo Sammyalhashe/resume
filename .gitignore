@@ -11,4 +11,4 @@ node_modules/
 crypto_trader/
 package.json
 package-lock.json
-resume-infrastructure.pdf
+resume-*.pdf

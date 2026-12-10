@@ -53,11 +53,11 @@
               mkdir -p .cache/texmf-var
               env TEXMFHOME=.cache TEXMFVAR=.cache/texmf-var \
                 latexmk -interaction=nonstopmode -pdf -pdflatex \
-                resume.tex resume-infrastructure.tex
+                resume*.tex
             '';
             installPhase = ''
               mkdir -p $out
-              cp resume.pdf resume-infrastructure.pdf $out/
+              cp resume*.pdf $out/
             '';
           };
         };

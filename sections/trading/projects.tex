@@ -1,0 +1,19 @@
+\section{Projects}
+    \resumeSubHeadingListStart
+
+      \resumeProjectHeading
+          {\href{https://github.com/Sammyalhashe/udp_order_book}{\textbf{UDP Order-Book}} $|$ \emph{C++, UDP, lock-free data structures}}{2024}
+          \resumeItemListStart
+            \resumeItem{Lock-free matching engine over UDP with a price-level ordered book and FIFO time priority within each level.}
+            \resumeItem{Custom lock-free SPSC ring buffer for inter-thread event transport; zero-copy message deserialization from UDP datagrams.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\href{https://github.com/Sammyalhashe/crypto_trader}{\textbf{Crypto Trader}} $|$ \emph{C++20/23, Boost.Asio, Boost.Beast, GoogleTest, CMake, Nix} $|$ \href{https://crypto-trader-docs.salh.xyz}{\underline{docs}}}{2024 -- Present}
+          \resumeItemListStart
+            \resumeItem{Sync and async WebSocket market-data clients (Boost.Asio) for Coinbase Advanced Trade, with automatic reconnection and backoff.}
+            \resumeItem{Paper-trading engine running end-to-end against the live feed --- configurable balance, commission modeling, FIFO/LIFO position management, and realized/unrealized PnL tracked over time.}
+            \resumeItem{C++20 concepts for compile-time type constraints, \texttt{std::jthread} for cooperative cancellation, lock-free SPSC queue for event logging.}
+          \resumeItemListEnd
+
+    \resumeSubHeadingListEnd

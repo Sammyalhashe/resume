@@ -25,9 +25,13 @@ jobs:
       - name: Build resume
         run: |
           nix build
-          mkdir -p public/infrastructure
+          mkdir -p public
           cp result/resume.pdf public/resume.pdf
-          cp result/resume-infrastructure.pdf public/infrastructure/resume.pdf
+          for pdf in result/resume-*.pdf; do
+            variant=$(basename "$pdf" .pdf); variant=${variant#resume-}
+            mkdir -p "public/$variant"
+            cp "$pdf" "public/$variant/resume.pdf"
+          done
 
       - name: Create index page
         run: |
@@ -53,7 +57,7 @@ jobs:
           </body>
           </html>
           EOF
-          cp public/index.html public/infrastructure/index.html
+          for dir in public/*/; do cp public/index.html "$dir"; done
 
       - uses: actions/upload-pages-artifact@v3
         with:
